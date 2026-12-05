@@ -25,13 +25,28 @@ async function copy(text) {
 
 /* ---------- atmosphere: lights + snow + sound ---------- */
 (function atmosphere() {
-  const lights = $('#lights'), cols = ['#ff3b4a', '#f4c553', '#2fd18b', '#ffffff', '#58a6ff'];
-  const n = Math.max(8, Math.floor(innerWidth / 36));
-  for (let i = 0; i < n; i++) {
-    const b = document.createElement('i'), c = cols[i % cols.length];
-    b.style.background = c; b.style.setProperty('--c', c); b.style.animationDelay = (i % 5) * 0.45 + 's';
-    lights.appendChild(b);
+  // Garland: a sagging wire with glass bulbs that glow in a chasing wave.
+  const lights = $('#lights'), cols = ['#ff2d4a', '#ffffff', '#3b82f6', '#ff2d4a', '#9cc3ff', '#2f6bff'];
+  function garland() {
+    const W = innerWidth, n = Math.max(3, Math.round(W / 170)), sw = W / n, sag = 26, y0 = 6;
+    let d = `M0,${y0}`, bulbs = '', k = 0;
+    const per = Math.max(3, Math.round(sw / 44));
+    for (let s = 0; s < n; s++) {
+      const x0 = s * sw, x1 = x0 + sw, cx = x0 + sw / 2, cy = y0 + sag * 2;
+      d += ` Q${cx},${cy} ${x1},${y0}`;
+      for (let j = 0; j < per; j++) {
+        const t = (j + 0.5) / per, u = 1 - t;
+        const x = u * u * x0 + 2 * u * t * cx + t * t * x1, y = u * u * y0 + 2 * u * t * cy + t * t * y0;
+        const ang = Math.atan2(2 * u * (cy - y0) + 2 * t * (y0 - cy), 2 * u * (cx - x0) + 2 * t * (x1 - cx)) * 57.3;
+        const c = cols[k % cols.length];
+        bulbs += `<div class="bulb${k % 4 === 3 ? ' pulse' : ''}" style="left:${x.toFixed(1)}px;top:${(y + 1).toFixed(1)}px;--c:${c};transform:rotate(${(-ang * 0.35).toFixed(1)}deg);animation-delay:${(k * 0.28).toFixed(2)}s"><i></i></div>`;
+        k++;
+      }
+    }
+    lights.innerHTML = `<svg viewBox="0 0 ${W} 84" preserveAspectRatio="none"><path d="${d}"/></svg>${bulbs}`;
   }
+  garland();
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(garland, 200); });
   const cv = $('#snow'), cx = cv.getContext('2d'); let W, H;
   const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
   size(); addEventListener('resize', size);
