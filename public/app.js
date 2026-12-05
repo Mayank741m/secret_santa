@@ -30,11 +30,11 @@ async function copy(text) {
   const lc = lights.firstChild, lx = lc.getContext('2d'); let LW; const LH = 84;
   const lsize = () => { LW = lc.width = innerWidth; lc.height = LH; };
   lsize(); addEventListener('resize', lsize);
-  const qcols = ['#00e5ff', '#8b5cff', '#ff3df2'];
+  const qcols = ['#ff7a00', '#ffffff', '#ffa94d'];
   const yAt = (x, t, ph, sp) => 36 + Math.sin(x / 70 + t * sp + ph) * 13 + Math.sin(x / 23 + t * 2 + ph) * 3;
   (function wave(ms) {
     const t = ms / 1000; lx.clearRect(0, 0, LW, LH);
-    [[0, 'rgba(0,229,255,.7)', 1.0], [2, 'rgba(139,92,255,.65)', 1.4], [4, 'rgba(255,61,242,.4)', 0.7]].forEach(([ph, col, sp]) => {
+    [[0, 'rgba(255,122,0,.7)', 1.0], [2, 'rgba(255,255,255,.65)', 1.4], [4, 'rgba(255,170,70,.4)', 0.7]].forEach(([ph, col, sp]) => {
       lx.beginPath();
       for (let x = 0; x <= LW; x += 5) { const y = yAt(x, t, ph, sp); x ? lx.lineTo(x, y) : lx.moveTo(x, y); }
       lx.strokeStyle = col; lx.lineWidth = 2; lx.shadowColor = col; lx.shadowBlur = 12; lx.stroke();
@@ -65,7 +65,7 @@ async function copy(text) {
     cx.lineWidth = 1;
     for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
       const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d = Math.sqrt(dx * dx + dy * dy);
-      if (d < 120) { cx.strokeStyle = `rgba(120,200,255,${(1 - d / 120) * 0.35})`; cx.beginPath(); cx.moveTo(P[i].x, P[i].y); cx.lineTo(P[j].x, P[j].y); cx.stroke(); }
+      if (d < 120) { cx.strokeStyle = `rgba(255,170,90,${(1 - d / 120) * 0.35})`; cx.beginPath(); cx.moveTo(P[i].x, P[i].y); cx.lineTo(P[j].x, P[j].y); cx.stroke(); }
     }
     for (const p of P) { cx.fillStyle = p.c; cx.globalAlpha = 0.85; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.3); cx.fill(); }
     cx.globalAlpha = 1; requestAnimationFrame(tick);
@@ -110,7 +110,7 @@ function home() {
   const y = new Date().getFullYear();
   app.innerHTML = `
     <h1>Secret Santa</h1>
-    <p class="sub">Entangled by chance. Secret by design. 🤫</p>
+    <p class="sub">A fair, private draw. Everyone gets their own secret link. 🤫</p>
     <form id="f" class="card">
       <label>What's the party called?</label>
       <input id="name" value="Our Secret Santa" maxlength="60" required>
