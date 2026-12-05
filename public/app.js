@@ -25,43 +25,52 @@ async function copy(text) {
 
 /* ---------- atmosphere: lights + snow + sound ---------- */
 (function atmosphere() {
-  // Garland: a sagging wire with glass bulbs that glow in a chasing wave.
-  const lights = $('#lights'), cols = ['#ff2d4a', '#ffffff', '#3b82f6', '#ff2d4a', '#9cc3ff', '#2f6bff'];
-  function garland() {
-    const W = innerWidth, n = Math.max(3, Math.round(W / 170)), sw = W / n, sag = 26, y0 = 6;
-    let d = `M0,${y0}`, bulbs = '', k = 0;
-    const per = Math.max(3, Math.round(sw / 44));
-    for (let s = 0; s < n; s++) {
-      const x0 = s * sw, x1 = x0 + sw, cx = x0 + sw / 2, cy = y0 + sag * 2;
-      d += ` Q${cx},${cy} ${x1},${y0}`;
-      for (let j = 0; j < per; j++) {
-        const t = (j + 0.5) / per, u = 1 - t;
-        const x = u * u * x0 + 2 * u * t * cx + t * t * x1, y = u * u * y0 + 2 * u * t * cy + t * t * y0;
-        const ang = Math.atan2(2 * u * (cy - y0) + 2 * t * (y0 - cy), 2 * u * (cx - x0) + 2 * t * (x1 - cx)) * 57.3;
-        const c = cols[k % cols.length];
-        bulbs += `<div class="bulb${k % 4 === 3 ? ' pulse' : ''}" style="left:${x.toFixed(1)}px;top:${(y + 1).toFixed(1)}px;--c:${c};transform:rotate(${(-ang * 0.35).toFixed(1)}deg);animation-delay:${(k * 0.28).toFixed(2)}s"><i></i></div>`;
-        k++;
-      }
+  // Header: a live wavefunction with pulsing qubits riding on it.
+  const lights = $('#lights'); lights.innerHTML = '<canvas></canvas>';
+  const lc = lights.firstChild, lx = lc.getContext('2d'); let LW; const LH = 84;
+  const lsize = () => { LW = lc.width = innerWidth; lc.height = LH; };
+  lsize(); addEventListener('resize', lsize);
+  const qcols = ['#00e5ff', '#8b5cff', '#ff3df2'];
+  const yAt = (x, t, ph, sp) => 36 + Math.sin(x / 70 + t * sp + ph) * 13 + Math.sin(x / 23 + t * 2 + ph) * 3;
+  (function wave(ms) {
+    const t = ms / 1000; lx.clearRect(0, 0, LW, LH);
+    [[0, 'rgba(0,229,255,.7)', 1.0], [2, 'rgba(139,92,255,.65)', 1.4], [4, 'rgba(255,61,242,.4)', 0.7]].forEach(([ph, col, sp]) => {
+      lx.beginPath();
+      for (let x = 0; x <= LW; x += 5) { const y = yAt(x, t, ph, sp); x ? lx.lineTo(x, y) : lx.moveTo(x, y); }
+      lx.strokeStyle = col; lx.lineWidth = 2; lx.shadowColor = col; lx.shadowBlur = 12; lx.stroke();
+    });
+    const n = Math.max(6, Math.floor(LW / 52));
+    for (let i = 0; i < n; i++) {
+      const x = (i + 0.5) * LW / n, y = yAt(x, t, 0, 1.0), c = qcols[i % 3], r = 3.4 + 1.6 * Math.sin(t * 3 + i * 1.3);
+      lx.shadowColor = c; lx.shadowBlur = 20; lx.fillStyle = c;
+      lx.beginPath(); lx.arc(x, y, Math.max(1.5, r), 0, 6.3); lx.fill();
+      lx.shadowBlur = 0; lx.strokeStyle = c; lx.globalAlpha = 0.45; lx.lineWidth = 1;
+      lx.beginPath(); lx.arc(x, y, r + 5 + 2 * Math.sin(t * 2 + i), 0, 6.3); lx.stroke(); lx.globalAlpha = 1;
     }
-    lights.innerHTML = `<svg viewBox="0 0 ${W} 84" preserveAspectRatio="none"><path d="${d}"/></svg>${bulbs}`;
-  }
-  garland();
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(garland, 200); });
-  const cv = $('#snow'), cx = cv.getContext('2d'); let W, H;
-  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+    requestAnimationFrame(wave);
+  })(0);
+
+  // Background: drifting particles that link up when they get close ("entanglement").
+  const cv = $('#snow'), cx = cv.getContext('2d'); let W, H, P = [];
+  const size = () => {
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    const n = Math.min(70, Math.floor(W * H / 14000));
+    while (P.length < n) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5, r: 1 + Math.random() * 1.8, c: qcols[P.length % 3] });
+    P.length = n;
+  };
   size(); addEventListener('resize', size);
-  const flakes = Array.from({ length: 80 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1 + Math.random() * 3, s: 0.4 + Math.random() * 1.2, d: Math.random() * 6 }));
   (function tick() {
-    cx.clearRect(0, 0, W, H); cx.fillStyle = 'rgba(255,255,255,.85)'; cx.beginPath();
-    for (const f of flakes) {
-      f.y += f.s; f.d += 0.02; f.x += Math.sin(f.d) * 0.5;
-      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
-      cx.moveTo(f.x, f.y); cx.arc(f.x, f.y, f.r, 0, 6.3);
+    cx.clearRect(0, 0, W, H);
+    for (const p of P) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+    cx.lineWidth = 1;
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 120) { cx.strokeStyle = `rgba(120,200,255,${(1 - d / 120) * 0.35})`; cx.beginPath(); cx.moveTo(P[i].x, P[i].y); cx.lineTo(P[j].x, P[j].y); cx.stroke(); }
     }
-    cx.fill(); requestAnimationFrame(tick);
+    for (const p of P) { cx.fillStyle = p.c; cx.globalAlpha = 0.85; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.3); cx.fill(); }
+    cx.globalAlpha = 1; requestAnimationFrame(tick);
   })();
-})();
-let actx;
+})();let actx;
 function drumroll(ms) {
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
@@ -101,7 +110,7 @@ function home() {
   const y = new Date().getFullYear();
   app.innerHTML = `
     <h1>Secret Santa</h1>
-    <p class="sub">A fair, private draw. Everyone gets their own secret link. 🤫</p>
+    <p class="sub">Entangled by chance. Secret by design. 🤫</p>
     <form id="f" class="card">
       <label>What's the party called?</label>
       <input id="name" value="Our Secret Santa" maxlength="60" required>
