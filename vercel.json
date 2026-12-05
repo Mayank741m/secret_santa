@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/h/:token", "destination": "/index.html" },
+    { "source": "/s/:token", "destination": "/index.html" }
+  ]
+}
