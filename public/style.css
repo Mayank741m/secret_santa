@@ -1,6 +1,6 @@
 :root{
-  --deep:#3b0710; --red:#9b1425; --red2:#c42a3a; --green:#0f6a4a; --green2:#0a4a35;
-  --gold:#f4c553; --gold2:#d99a1e; --cream:#fff4dc; --ink:#3a1018;
+  --deep:#06173f; --red:#1746a8; --red2:#2f6fe0; --green:#0f8fb5; --green2:#08617d;
+  --gold:#f4c553; --gold2:#d99a1e; --cream:#fff4dc; --ink:#10264f;
   --display:'Mountains of Christmas','Trebuchet MS',Georgia,serif;
   --body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -8,12 +8,12 @@
 html,body{margin:0;min-height:100%}
 body{
   font-family:var(--body);font-weight:600;color:var(--cream);font-size:17px;line-height:1.4;
-  background:radial-gradient(1200px 700px at 50% -10%,#b3202f 0%,var(--red) 35%,var(--deep) 100%) fixed;
+  background:radial-gradient(1200px 700px at 50% -10%,#2a63d6 0%,var(--red) 35%,var(--deep) 100%) fixed;
   overflow-x:hidden;
 }
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 #lights{position:fixed;top:0;left:0;right:0;height:46px;z-index:40;pointer-events:none;display:flex;justify-content:space-around;padding:0 4px}
-#lights:before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:#1b0a0a;opacity:.7}
+#lights:before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:#050d24;opacity:.7}
 #lights i{position:relative;top:6px;width:11px;height:17px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:twinkle 2.2s infinite ease-in-out}
 #lights i:before{content:"";position:absolute;top:-5px;left:2px;width:7px;height:6px;background:#222;border-radius:2px}
 @keyframes twinkle{0%,100%{opacity:1;box-shadow:0 0 14px 4px var(--c)}50%{opacity:.35;box-shadow:0 0 4px 1px var(--c)}}
@@ -25,7 +25,7 @@ h2{font-size:30px;margin-bottom:10px}
 h3{font-size:23px;margin-bottom:8px}
 .sub{text-align:center;opacity:.9;margin:6px 0 22px}
 .card{background:linear-gradient(180deg,rgba(255,244,220,.12),rgba(255,244,220,.05));border:2px solid rgba(244,197,83,.45);border-radius:22px;padding:18px;margin:16px 0;backdrop-filter:blur(3px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.card.green{background:linear-gradient(180deg,#127a56,var(--green2));border-color:var(--gold)}
+.card.green{background:linear-gradient(180deg,#16a3cc,var(--green2));border-color:var(--gold)}
 .card.cream{background:var(--cream);color:var(--ink);border-color:var(--gold2)}
 .card.cream h2,.card.cream h3{color:var(--red);text-shadow:none}
 label{display:block;font-weight:800;margin:12px 0 5px;color:var(--gold)}
@@ -44,8 +44,8 @@ textarea{min-height:130px;resize:vertical}
 }
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #9a6a0c}
 .btn:disabled{opacity:.55;cursor:default}
-.btn.green{color:var(--cream);background:linear-gradient(180deg,#1a9068,var(--green));box-shadow:0 5px 0 #063a29,0 10px 18px rgba(0,0,0,.3)}
-.btn.red{color:var(--cream);background:linear-gradient(180deg,var(--red2),var(--red));box-shadow:0 5px 0 #4d0a14,0 10px 18px rgba(0,0,0,.3)}
+.btn.green{color:var(--cream);background:linear-gradient(180deg,#22b5dc,var(--green));box-shadow:0 5px 0 #04384a,0 10px 18px rgba(0,0,0,.3)}
+.btn.red{color:var(--cream);background:linear-gradient(180deg,var(--red2),var(--red));box-shadow:0 5px 0 #07204f,0 10px 18px rgba(0,0,0,.3)}
 .btn.small{display:inline-block;width:auto;font-size:15px;padding:10px 14px;margin:0;border-radius:14px}
 .btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold);box-shadow:none}
 .link{background:none;border:0;color:var(--gold);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:8px 0}
@@ -56,7 +56,7 @@ textarea{min-height:130px;resize:vertical}
 .person:last-child{border:0}
 .person b{flex:1;font-size:18px;overflow:hidden;text-overflow:ellipsis}
 .badge{font-size:13px;background:var(--green);border:1px solid var(--gold);border-radius:999px;padding:3px 10px}
-.warn{background:#fff0c9;color:#5a2200;border:3px solid var(--gold2);border-radius:18px;padding:14px 16px;margin:14px 0;font-weight:700}
+.warn{background:#fff0c9;color:#10264f;border:3px solid var(--gold2);border-radius:18px;padding:14px 16px;margin:14px 0;font-weight:700}
 .warn b{color:var(--red)}
 .pill{display:inline-block;background:rgba(0,0,0,.25);border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 12px;font-weight:800;margin:2px 4px 2px 0;font-size:15px}
 .center{text-align:center}
@@ -69,7 +69,7 @@ textarea{min-height:130px;resize:vertical}
 .idea b{color:var(--red);font-size:18px}.idea span{float:right;font-weight:800;color:var(--green)}
 
 /* notes slipped under the door */
-.door{border-bottom:10px solid #2a0a0a;border-radius:0 0 6px 6px;padding:6px 4px 14px;min-height:60px}
+.door{border-bottom:10px solid #050d24;border-radius:0 0 6px 6px;padding:6px 4px 14px;min-height:60px}
 .note{
   position:relative;background:#fffbe6;color:#3a2a10;border-radius:4px 4px 8px 3px;padding:14px 16px;margin:14px 6px;max-width:92%;
   font-family:'Trebuchet MS',var(--body);box-shadow:0 5px 12px rgba(0,0,0,.35);
@@ -78,7 +78,7 @@ textarea{min-height:130px;resize:vertical}
 }
 .note:before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:rgba(244,197,83,.7);transform:rotate(-3deg)}
 .note.a{transform:rotate(-1.6deg);margin-right:auto}
-.note.b{transform:rotate(1.4deg);margin-left:auto;background-color:#e9fbe9}
+.note.b{transform:rotate(1.4deg);margin-left:auto;background-color:#e3f4ff}
 .note small{display:block;font-weight:800;color:var(--red);margin-bottom:3px;font-size:13px;letter-spacing:.03em}
 .note.b small{color:var(--green)}
 @keyframes slip{0%{opacity:0;transform:translateY(60px) rotate(8deg) scale(.9)}100%{opacity:1}}
@@ -90,7 +90,7 @@ textarea{min-height:130px;resize:vertical}
 .gift.static{cursor:default}
 .gift .box{position:absolute;bottom:0;left:10px;right:10px;height:120px;background:linear-gradient(90deg,var(--red),var(--red2) 50%,var(--red));border-radius:6px 6px 14px 14px;box-shadow:inset 0 -14px 0 rgba(0,0,0,.18),0 12px 20px rgba(0,0,0,.4)}
 .gift .box:after{content:"";position:absolute;left:50%;margin-left:-16px;top:0;bottom:0;width:32px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2))}
-.gift .lid{position:absolute;bottom:112px;left:0;right:0;height:50px;background:linear-gradient(90deg,#a91a2b,#d23446 50%,#a91a2b);border-radius:10px;box-shadow:0 6px 10px rgba(0,0,0,.3);transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .9s}
+.gift .lid{position:absolute;bottom:112px;left:0;right:0;height:50px;background:linear-gradient(90deg,#1a4fb8,#3b7df0 50%,#1a4fb8);border-radius:10px;box-shadow:0 6px 10px rgba(0,0,0,.3);transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .9s}
 .gift .lid:after{content:"";position:absolute;left:50%;margin-left:-16px;top:0;bottom:0;width:32px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2))}
 .gift .bow{position:absolute;left:50%;top:-34px;margin-left:-34px;width:68px;height:40px;z-index:2}
 .gift .bow:before,.gift .bow:after{content:"";position:absolute;top:0;width:32px;height:38px;border:8px solid var(--gold);border-radius:50% 50% 8% 50%}
@@ -106,7 +106,7 @@ textarea{min-height:130px;resize:vertical}
 .reveal{animation:pop .7s .2s both}
 
 /* overlays */
-.overlay{position:fixed;inset:0;z-index:60;overflow:auto;background:radial-gradient(900px 600px at 50% 0,#b3202f,var(--deep));padding:70px 16px 40px;animation:pop .3s both}
+.overlay{position:fixed;inset:0;z-index:60;overflow:auto;background:radial-gradient(900px 600px at 50% 0,#2a63d6,var(--deep));padding:70px 16px 40px;animation:pop .3s both}
 .overlay .inner{max-width:520px;margin:0 auto}
 .shuffler{font-family:var(--display);font-size:44px;color:var(--cream);height:60px;text-align:center;margin:6px 0 14px;text-shadow:0 0 18px var(--gold)}
 .pair{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-size:30px;margin:12px 0;animation:pop .5s both}
@@ -117,3 +117,14 @@ textarea{min-height:130px;resize:vertical}
 #toast.show{transform:translate(-50%,0)}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+/* santa on the move */
+#sleigh{position:fixed;top:58px;left:0;z-index:45;pointer-events:none;font-size:42px;white-space:nowrap;animation:fly 22s linear infinite,bob 2.2s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+#sleigh:after{content:"✨";position:absolute;left:-26px;top:10px;font-size:22px;animation:twinkle2 .6s infinite alternate}
+@keyframes fly{0%{transform:translateX(-320px)}100%{transform:translateX(calc(100vw + 40px))}}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:22px}}
+@keyframes twinkle2{from{opacity:.2}to{opacity:1}}
+#walker{position:fixed;bottom:4px;left:0;z-index:45;pointer-events:none;font-size:46px;animation:walk 26s linear infinite;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+#walker span{display:inline-block;animation:hop .45s ease-in-out infinite}
+@keyframes walk{0%{transform:translateX(-60px) scaleX(1)}49.9%{transform:translateX(calc(100vw - 20px)) scaleX(1)}50%{transform:translateX(calc(100vw - 20px)) scaleX(-1)}99.9%{transform:translateX(-60px) scaleX(-1)}100%{transform:translateX(-60px) scaleX(1)}}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
